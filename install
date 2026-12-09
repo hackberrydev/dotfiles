@@ -25,6 +25,7 @@ install_basic_packages() {
     foot \
     gh \
     git \
+    git-delta \
     libmagickwand-dev \
     libreadline-dev \
     libssl-dev \
@@ -176,6 +177,9 @@ setup_git() {
   git config --global pager.diff "diff-so-fancy | less --tabs=1,5 -RFX"
   git config --global pager.show "diff-so-fancy | less --tabs=1,5 -RFX"
 
+  # Delta configurations (read by delta wherever it runs, e.g. gh pr diff)
+  git config --global delta.syntax-theme "OneHalfDark"
+
   # Alias configurations
   git config --global alias.a "add"
   git config --global alias.br "branch"
@@ -208,6 +212,14 @@ setup_git() {
   echo 'git config --global github.user "john"'
   echo 'git config --global user.name "John Doe"'
   echo 'git config --global user.email "johndoe@example.com"'
+}
+
+setup_gh() {
+  echo "Configure gh"
+
+  # gh has no per-command pager, so this also pages gh pr view, gh api, etc.
+  # through delta. Delta passes non-diff output through unchanged.
+  gh config set pager delta
 }
 
 setup_foot() {
@@ -430,6 +442,7 @@ do_all() {
   install_local_bin
   link_dotfiles
   setup_git
+  setup_gh
   setup_foot
   install_helix
   install_marksman
