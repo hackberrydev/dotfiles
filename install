@@ -363,23 +363,20 @@ install_alas() {
   chmod +x "$binary"
 }
 
-install_nerd_font() {
-  local font_dir="${HOME}/.local/share/fonts"
-  local font_name="Inconsolata"
-  local font_zip="${font_name}.zip"
-  local download_url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${font_zip}"
+install_atkinson_hyperlegible_mono() {
+  local font_dir="${HOME}/.local/share/fonts/Atkinson Hyperlegible Mono"
+  local download_url="https://github.com/googlefonts/atkinson-hyperlegible-next-mono/archive/refs/heads/main.tar.gz"
 
-  if fc-list | grep -qi "Inconsolata.*Nerd"; then
-    echo "Inconsolata Nerd Font already installed"
+  if [[ -n "$(fc-list "Atkinson Hyperlegible Mono")" ]]; then
+    echo "Atkinson Hyperlegible Mono already installed"
     return
   fi
 
-  echo "Install Inconsolata Nerd Font"
+  echo "Install Atkinson Hyperlegible Mono"
   mkdir -p "$font_dir"
 
-  wget -q -O "/tmp/${font_zip}" "$download_url"
-  unzip -o -q "/tmp/${font_zip}" -d "${font_dir}/InconsolataNerdFont"
-  rm "/tmp/${font_zip}"
+  wget -q -O - "$download_url" \
+    | tar -xz -C "$font_dir" --strip-components=3 --wildcards '*/fonts/otf/*.otf'
 
   fc-cache -f
 }
@@ -456,7 +453,7 @@ do_all() {
   install_herdr
   setup_herdr
   install_alas
-  install_nerd_font
+  install_atkinson_hyperlegible_mono
 }
 
 do_all
